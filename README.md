@@ -2,7 +2,7 @@
 
 ## Hi, I'm Valkiria
 
-Meteorologist (UFPA) and data analyst. I turn weather and climate data into decisions for **energy**, **agribusiness** and **natural-disaster risk**.
+Meteorologist (UFPA) and data analyst. I turn weather, climate and geospatial data into decisions for **energy**, **agribusiness**, **natural-disaster risk** and **vehicle telemetry**.
 
 ### ⚡ Energy
 Senior Meteorology and Hydrology Analyst in the Brazilian power market. I build hydrometeorological scenarios for South America, prepare inputs for NEWAVE / DECOMP / DESSEM, automate ONS and CCEE data pipelines and verify forecasts against observations.
@@ -13,7 +13,14 @@ Weather and climate forecasts and monitoring for agribusiness: rainfall and temp
 ### 🌊 Natural disasters
 Graduate studies in Natural Disasters at UNESP. I work with flood and drought signals, antecedent-wetness indices and early warning based on rainfall by river basin.
 
+### 🚗 Geospatial data and vehicle telemetry
+GPS data pipelines for insurance and fleet risk: noise filtering, Kalman smoothing, map matching on OpenStreetMap, H3 risk zones, DBSCAN/HDBSCAN hotspots, geofences and theft alerts, from the tracker API to ClickHouse.
+
 ### Featured projects
+
+**Geospatial data engineering** (documented in Portuguese)
+- **[Vehicle telemetry: from raw GPS to risk](https://github.com/valkiriaandrade/telemetria-risco-frota)**: end-to-end pipeline for vehicle trackers, validated against a simulated ground truth. Extraction from a paginated API with retry and backoff, incremental bronze/silver/gold Parquet layers, GPS cleaning plus a Kalman filter with RTS smoother (position error 5.2 m → 2.7 m), HMM/Viterbi map matching on real OpenStreetMap streets of São Paulo (correct speed limit 93% → 98%), H3 risk zones with empirical Bayes compared with S2 and Geohash, DBSCAN vs HDBSCAN hotspots, Isolation Forest, a driver risk score, and theft alerts for tow trucks, jammers and night-time geofence exits (GeoPandas; 10 of 10 caught, no false alarms). ClickHouse schema with a materialized view, DuckDB, FastAPI, Docker Compose with OSRM, an Airflow DAG and 28 tests in GitHub Actions. LGPD by design.
+
 
 **Energy market analytics** (documented in Portuguese)
 - **[Brazilian power sector in SQL](https://github.com/valkiriaandrade/sql-setor-eletrico-ons)**: price, risk and generation-portfolio analysis with ONS, CCEE and EPE open data (2000–2026). PostgreSQL in bronze/silver/gold layers, 25 business questions, VaR/CVaR with a Kupiec backtest, a 12-month PLD expectation curve backtested against persistence, 12 data-quality tests and a monthly GitHub Actions refresh. One finding: Northeast wind and hydro GSF move in opposite directions (correlation −0.68), so a hydro + wind portfolio has a monthly standard deviation of R$ 2.6 M, against R$ 4.6 M when the two plants' risks are added separately.
@@ -34,7 +41,7 @@ Graduate studies in Natural Disasters at UNESP. I work with flood and drought si
 Each one is a tested Python package with a command-line interface and CI.
 
 ### Data I work with
-ECMWF · GFS · WRF · NMME/CFSv2 · MERGE · SAMeT · IMERG · ANA · S2iD · ONS · CCEE · EPE — in GRIB2, NetCDF, shapefiles and APIs.
+ECMWF · GFS · WRF · NMME/CFSv2 · MERGE · SAMeT · IMERG · ANA · S2iD · ONS · CCEE · EPE · OpenStreetMap · GPS telemetry — in GRIB2, NetCDF, shapefiles, GeoParquet and APIs.
 
 ### Tools
 <p>
@@ -50,6 +57,11 @@ ECMWF · GFS · WRF · NMME/CFSv2 · MERGE · SAMeT · IMERG · ANA · S2iD · O
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/streamlit/streamlit-original.svg" alt="Streamlit" title="Streamlit" width="40" height="40"/>
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" width="40" height="40"/>
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg" alt="SQLite" title="SQLite" width="40" height="40"/>
+<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/duckdb/duckdb-original.svg" alt="DuckDB" title="DuckDB" width="40" height="40"/>
+<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/clickhouse/clickhouse-original.svg" alt="ClickHouse" title="ClickHouse" width="40" height="40"/>
+<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg" alt="FastAPI" title="FastAPI" width="40" height="40"/>
+<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="40" height="40"/>
+<img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pytest/pytest-original.svg" alt="pytest" title="pytest" width="40" height="40"/>
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/r/r-original.svg" alt="R" title="R" width="40" height="40"/>
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="40" height="40"/>
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg" alt="GitHub Actions" title="GitHub Actions" width="40" height="40"/>
@@ -58,7 +70,7 @@ ECMWF · GFS · WRF · NMME/CFSv2 · MERGE · SAMeT · IMERG · ANA · S2iD · O
 <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pycharm/pycharm-original.svg" alt="PyCharm" title="PyCharm" width="40" height="40"/>
 </p>
 
-Also: Cartopy · ecCodes · ArcGIS Pro
+Also: Cartopy · ecCodes · ArcGIS Pro · Shapely · H3 · S2 · OpenStreetMap / OSRM · scikit-learn
 
 ### Contact
 <a href="https://www.linkedin.com/in/valkiriaandrade/"><img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" width="40" height="40"/></a>
